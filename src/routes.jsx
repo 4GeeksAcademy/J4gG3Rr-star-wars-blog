@@ -9,6 +9,8 @@ import { Layout } from "./pages/Layout";
 import { Home } from "./pages/Home";
 import { Single } from "./pages/Single";
 import { Demo } from "./pages/Demo";
+import { Nave } from "./pages/Nave";
+import { Planeta } from "./pages/Planeta";
 
 export const router = createBrowserRouter(
     createRoutesFromElements(
@@ -20,10 +22,13 @@ export const router = createBrowserRouter(
 
       // Root Route: All navigation will start from here.
       <Route path="/" element={<Layout />} errorElement={<h1>Not found!</h1>} >
+        
 
         {/* Nested Routes: Defines sub-routes within the BaseHome component. */}
         <Route path= "/" element={<Home />} />
-        <Route path="/single/:theId" element={ <Single />} />  {/* Dynamic route for single items */}
+        <Route path="/single/:theId" element={ <Single />} /> 
+        <Route path="/nave/:naveId" element={ <Nave />} />
+        <Route path="/planeta/:planetaId" element={ <Planeta />} />
         <Route path="/demo" element={<Demo />} />
       </Route>
     )
